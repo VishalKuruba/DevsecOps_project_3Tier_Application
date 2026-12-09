@@ -8,8 +8,8 @@ module "vpc" {
   private_subnets = [for k, v in var.azs : cidrsubnet(var.vpc_cidr, 8, k + 1)]
   public_subnets  = [for k, v in var.azs : cidrsubnet(var.vpc_cidr, 8, k + 11)]
 
-  enable_nat_gateway = var.enable_nat_gateway
-  single_nat_gateway = var.single_nat_gateway
+  enable_nat_gateway = true
+  single_nat_gateway = true
 
     public_subnet_tags = {
     "kubernetes.io/role/elb" = 1

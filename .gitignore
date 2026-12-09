@@ -16,3 +16,9 @@ terraform/crash.log
 # OS
 .DS_Store
 Thumbs.db
+
+# Terraform
+**/.terraform/*
+.terraform/
+*.tfstate
+*.tfstate.*
