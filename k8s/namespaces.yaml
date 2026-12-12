@@ -1,0 +1,22 @@
+apiversion: v1
+Kind: Namespace
+metadata:
+  name: jerney-frontend
+  labels:
+    tier: frontend
+
+-- 
+apiversion: v1
+Kind: Namespace
+metadata: 
+  name: Jerney-backend
+  labels:
+    tier: backend
+
+--- 
+apiversion: v1
+Kind: Namespace
+metadata:
+  name: Jerney-database
+  labels:
+    tier: database
