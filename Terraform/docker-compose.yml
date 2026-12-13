@@ -26,7 +26,7 @@ services:
   # ---- Backend API ----
   backend:
     build:
-      context: ./backend
+      context: ../backend
       dockerfile: Dockerfile
     container_name: jerney-backend
     restart: unless-stopped
@@ -52,7 +52,7 @@ services:
   # ---- Frontend (Nginx + React) ----
   frontend:
     build:
-      context: ./frontend
+      context: ../frontend
       dockerfile: Dockerfile
     container_name: jerney-frontend
     restart: unless-stopped
@@ -60,6 +60,10 @@ services:
       - "80:8080"
     depends_on:
       - backend
+    environment:
+      - BACKEND_HOST=backend
+      - BACKEND_PORT=5000
+      - NGINX_ENVSUBST_FILTER=BACKEND_
     security_opt:
       - no-new-privileges:true
 
