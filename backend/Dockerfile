@@ -1,18 +1,18 @@
 # ---- Build stage ----
-FROM node:20-alpine AS build
+FROM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci --only=production && npm cache clean --force
 
 # ---- Production stage ----
-FROM node:20-alpine AS production
+FROM node:22-alpine AS production
 
 # Security: run as non-root user
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 
 # Security: remove unnecessary packages
-# hadolint ignore=DL3018
-RUN apk --no-cache add dumb-init
+# hadolint ignore=DL3017,DL3018
+RUN apk upgrade --no-cache && apk add --no-cache dumb-init
 
 WORKDIR /app
 
@@ -22,6 +22,9 @@ COPY src/ ./src/
 
 # Security: own files by non-root user
 RUN chown -R appuser:appgroup /app
+
+# Security: npm is not needed at runtime; removing it also removes its bundled node-tar
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
 USER appuser
 

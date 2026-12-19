@@ -30,6 +30,11 @@ spec:
           ports:
             - containerPort: 8080
               protocol: TCP
+          env:
+            - name: BACKEND_HOST
+              value: "jerney-backend-service.jerney-backend.svc.cluster.local"
+            - name: BACKEND_PORT
+              value: "5000"
           resources:
             requests:
               cpu: 50m
