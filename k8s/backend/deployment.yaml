@@ -32,7 +32,7 @@ spec:
             - -c
             - |
               echo "Waiting for jerney-db:5432..."
-              until nc -z jerney-db 5432; do
+              until nc -z jerney-db.jerney-database.svc.cluster.local 5432; do
                 echo "DB not ready, retrying in 3s..."
                 sleep 3
               done
@@ -47,7 +47,7 @@ spec:
             - name: PORT
               value: "5000"
             - name: DB_HOST
-              value: "jerney-db"
+              value: "jerney-db.jerney-database.svc.cluster.local"
             - name: DB_PORT
               value: "5432"
             - name: DB_USER

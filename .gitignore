@@ -22,3 +22,7 @@ Thumbs.db
 .terraform/
 *.tfstate
 *.tfstate.*
+kubectl
+kubectl.sha256
+Terraform/**/.terraform/
+Terraform/**/*.tfstate*
