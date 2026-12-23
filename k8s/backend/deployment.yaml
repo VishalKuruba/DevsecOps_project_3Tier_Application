@@ -39,7 +39,7 @@ spec:
               echo "DB is ready!"
       containers:
         - name: backend
-          image: ghcr.io/vishalkuruba/devsecops_project_3tier_application/jerney-backend:3eb06de
+          image: ghcr.io/VishalKuruba/DevsecOps_project_3Tier_Application/jerney-backend:340802d
           ports:
             - containerPort: 5000
               protocol: TCP
