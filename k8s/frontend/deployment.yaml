@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: jerney-frontend-deployment
-  namespace: jerney-frontend
+  namespace: jerney
   labels:
     app.kubernetes.io/name: jerney-frontend
     app.kubernetes.io/part-of: jerney
@@ -26,7 +26,7 @@ spec:
           effect: "NoSchedule"
       containers:
         - name: frontend
-          image: ghcr.io//jerney-frontend:
+          image: ghcr.io/vishalkuruba/devsecops_project_3tier_application/jerney-frontend:340802d
           ports:
             - containerPort: 8080
               protocol: TCP

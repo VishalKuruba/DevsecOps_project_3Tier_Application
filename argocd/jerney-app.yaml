@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: jerney
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/VishalKuruba/DevsecOps_project_3Tier_Application.git
+    targetRevision: Devops_own
+    path: k8s
+    directory:
+      recurse: true
+  destination:
+    server: https://kubernetes.default.svc
